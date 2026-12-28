@@ -71,13 +71,13 @@ hr {
 .hyttestyret_kalender {
   width: 100%;
 
-  border: 2px solid #DDD;
+  border: 2px solid #ddd;
   border-collapse: collapse;
   margin-top: 20px;
 
   th {
     text-align: center;
-    background-color: #EEE;
+    background-color: #eee;
 
     span {
       display: block;
@@ -99,13 +99,13 @@ hr {
 
   td,
   th {
-    border: 1px solid #DDD;
+    border: 1px solid #ddd;
     padding: 5px;
     line-height: 1em;
   }
 
   td.uke {
-    background-color: #F3F3F3;
+    background-color: #f3f3f3;
     text-align: center;
     font-size: 11px;
   }
@@ -121,7 +121,7 @@ hr {
     font-size: 10px;
 
     &.idag {
-      border-bottom: 4px solid #AAA;
+      border-bottom: 4px solid #aaa;
 
       &:after {
         content: " (i dag)";
@@ -141,24 +141,24 @@ hr {
 
 .hyttestyret_legend.ledig span,
 .hyttestyret_kalender td.ledig {
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 }
 .hyttestyret_legend.reservert span,
 .hyttestyret_kalender td.reservert {
-  background-color: #FFFFAA;
+  background-color: #ffffaa;
 }
 .hyttestyret_legend.reservert-hs span,
 .hyttestyret_kalender td.reservert-hs {
-  background-color: #AAAAFF;
+  background-color: #aaaaff;
 }
 .hyttestyret_legend.beboerhelg span,
 .hyttestyret_kalender td.beboerhelg {
-  background-color: #AAFFAA;
+  background-color: #aaffaa;
 }
 
 .hyttestyret_legend.utleid span,
 .hyttestyret_kalender td.utleid {
-  background-color: #FFAAAA;
+  background-color: #ffaaaa;
 }
 
 #hyttestyret_legends {
@@ -175,6 +175,6 @@ hr {
     width: 15px;
     height: 15px;
     margin-right: 5px;
-    border: 1px solid #AAA;
+    border: 1px solid #aaa;
   }
 }
