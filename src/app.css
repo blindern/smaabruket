@@ -365,26 +365,22 @@ dialog {
 
 /* Bildegalleri */
 .gallery {
-  @media (min-width: 576px) {
-    columns: 3;
-    column-gap: 1.25rem;
-    /* Lets a column break between any two photos when printed */
-    orphans: 1;
-    widows: 1;
-  }
+  /* As many columns as fit, at most three */
+  columns: 14rem 3;
+  column-gap: 1.25rem;
+  /* Lets a column break between any two photos when printed */
+  orphans: 1;
+  widows: 1;
 
   figure {
-    position: relative;
+    /* As a block, Safari moves the margin to the next column */
+    display: inline-block;
     width: 20rem;
+    max-width: 100%;
     margin: 0 0 0.75rem;
     background-color: #fff;
     border: 1px solid rgb(0 0 0 / 0.125);
     border-radius: 0.25rem;
-
-    /* As a block, Safari moves the margin to the next column */
-    @media (min-width: 576px) {
-      display: inline-block;
-    }
   }
 
   img {
