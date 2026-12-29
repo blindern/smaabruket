@@ -15,7 +15,3 @@ Data til kalender hentes fra applikasjonen https://github.com/blindern/smaabruke
 ## Endring av bilder
 
 - Thumbs og komprimerte bilder kan genereres med `gen.sh`-scriptet i bilder-mappa.
-
-## Annen nyttig info
-
-- Bildene ligger ikke i Git-repoet pga. størrelsen på dem. Må hentes fra serveren.
