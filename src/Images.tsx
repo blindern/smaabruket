@@ -151,21 +151,18 @@ function buildDesc(date: string, author: string, desc: string) {
 }
 
 const Images = () => (
-  <div className='card-columns'>
+  <div className='gallery'>
     {images.map(([path, date, author, desc]) => (
-      <div className='card' key={path} style={{ width: '20rem' }}>
+      <figure key={path}>
         <a href={`bilder/store/${path}`}>
           <img
-            className='card-img-top'
             src={`bilder/thumb/${path}`}
             data-caption={buildDesc(date, author, desc)}
             alt=''
           />
         </a>
-        <div className='card-body'>
-          <p className='card-text'>{buildDesc(date, author, desc)}</p>
-        </div>
-      </div>
+        <figcaption>{buildDesc(date, author, desc)}</figcaption>
+      </figure>
     ))}
   </div>
 )
