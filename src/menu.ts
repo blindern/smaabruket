@@ -1,10 +1,10 @@
-const offset = 150
-
 /** Marks the menu link of the section currently in view. */
 export function setupMenu() {
+  const topbar = document.querySelector<HTMLElement>('.topbar')!
   const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>('.topbar nav a[href^="#"]'),
+    ...topbar.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'),
   ]
+  let offset = 0
 
   function update() {
     const atBottom =
@@ -23,6 +23,17 @@ export function setupMenu() {
     }
   }
 
+  // The bar's height depends on how the menu wraps, and the bar must not cover
+  // the heading a link scrolls to
+  function measure() {
+    offset = topbar.offsetHeight + 80
+    document.documentElement.style.scrollPaddingTop = `${topbar.offsetHeight + 16}px`
+    update()
+  }
+
   window.addEventListener('scroll', update, { passive: true })
-  update()
+  window.addEventListener('resize', measure)
+  // Safari can run this script before the CSS is applied
+  window.addEventListener('load', measure)
+  measure()
 }
