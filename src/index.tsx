@@ -1,18 +1,14 @@
 /// <reference lib="dom" />
 
-import domready from 'domready'
 import { createRoot } from 'react-dom/client'
-import './app.scss'
+import './app.css'
 import Calendar from './Calendar'
+import { setupDialog } from './dialog'
 import Images from './Images'
+import { setupMenu } from './menu'
 
-import 'bootstrap/js/dist/modal'
-import 'bootstrap/js/dist/scrollspy'
+createRoot(document.getElementById('smaabruket-images')!).render(<Images />)
+createRoot(document.getElementById('smaabruket-calendar')!).render(<Calendar />)
 
-domready(() => {
-  createRoot(document.getElementById('smaabruket-images')!).render(<Images />)
-
-  createRoot(document.getElementById('smaabruket-calendar')!).render(
-    <Calendar />,
-  )
-})
+setupMenu()
+setupDialog()
