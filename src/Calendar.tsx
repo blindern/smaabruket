@@ -211,58 +211,62 @@ const Calendar: React.FC = () => {
 
   return (
     <>
-      <table className='hyttestyret_kalender'>
-        <thead>
-          <tr>
-            <th>Uke</th>
-            <th>
-              Mandag <span>til tirsdag</span>
-            </th>
-            <th>
-              Tirsdag <span>til onsdag</span>
-            </th>
-            <th>
-              Onsdag <span>til torsdag</span>
-            </th>
-            <th>
-              Torsdag <span>til fredag</span>
-            </th>
-            <th>
-              Fredag <span>til lørdag</span>
-            </th>
-            <th>
-              Lørdag <span>til søndag</span>
-            </th>
-            <th>
-              Søndag <span>til mandag</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map((week, weekIdx) => (
-            <tr key={week.days[0].date.toISOString()}>
-              <td className='uke'>{week.weeknumber}</td>
-              {week.days.map((day, dayIdx) => (
-                <td
-                  key={day.date.toISOString()}
-                  className={`${getClassNameOfType(day.type) ?? ''}${
-                    isToday(day.date) ? ' idag' : ''
-                  }`}
-                >
-                  {format(day.date, 'd')}
-                  {(isFirstDayOfMonth(day.date) ||
-                    (weekIdx === 0 && dayIdx === 0)) && (
-                    <>
-                      . <span className='month'>{getMonthName(day.date)}</span>
-                      {showYear && <> {format(day.date, 'yyyy')}</>}
-                    </>
-                  )}
-                </td>
-              ))}
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Safari can't scroll it by keyboard otherwise */}
+      <section className='calendar-scroll' aria-label='Kalender' tabIndex={0}>
+        <table className='hyttestyret_kalender'>
+          <thead>
+            <tr>
+              <th>Uke</th>
+              <th>
+                Mandag <span>til tirsdag</span>
+              </th>
+              <th>
+                Tirsdag <span>til onsdag</span>
+              </th>
+              <th>
+                Onsdag <span>til torsdag</span>
+              </th>
+              <th>
+                Torsdag <span>til fredag</span>
+              </th>
+              <th>
+                Fredag <span>til lørdag</span>
+              </th>
+              <th>
+                Lørdag <span>til søndag</span>
+              </th>
+              <th>
+                Søndag <span>til mandag</span>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {weeks.map((week, weekIdx) => (
+              <tr key={week.days[0].date.toISOString()}>
+                <td className='uke'>{week.weeknumber}</td>
+                {week.days.map((day, dayIdx) => (
+                  <td
+                    key={day.date.toISOString()}
+                    className={`${getClassNameOfType(day.type) ?? ''}${
+                      isToday(day.date) ? ' idag' : ''
+                    }`}
+                  >
+                    {format(day.date, 'd')}
+                    {(isFirstDayOfMonth(day.date) ||
+                      (weekIdx === 0 && dayIdx === 0)) && (
+                      <>
+                        .{' '}
+                        <span className='month'>{getMonthName(day.date)}</span>
+                        {showYear && <> {format(day.date, 'yyyy')}</>}
+                      </>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <div id='hyttestyret_legends'>
         <p className='hyttestyret_legend ledig'>
           <span />
