@@ -412,12 +412,17 @@ dialog {
   }
 }
 
+.calendar-scroll {
+  padding: 0;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
 .hyttestyret_kalender {
   width: 100%;
 
   border: 2px solid #ddd;
   border-collapse: collapse;
-  margin-top: 20px;
 
   th {
     text-align: center;
