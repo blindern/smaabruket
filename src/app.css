@@ -276,6 +276,22 @@ section {
   }
 }
 
+/* Older browsers can't hide the menu, so give it room above the page */
+@supports not selector(:popover-open) {
+  @media (max-width: 1199px) {
+    .topbar {
+      position: static;
+      flex-wrap: wrap;
+      height: auto;
+      padding-top: 1rem;
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+}
+
 /* Intro */
 .intro {
   padding-top: 0;
