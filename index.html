@@ -10,7 +10,8 @@
   <body>
     <header class="topbar">
       <a class="title" href="#kortom">Småbruket studenthytte</a>
-      <nav>
+      <button type="button" class="menu-button" popovertarget="menu">Meny</button>
+      <nav id="menu" popover>
         <ul>
           <li><a href="#fasiliteter">Fasiliteter</a></li>
           <li><a href="#ankomstmuligheter">Ankomstmuligheter</a></li>
@@ -21,16 +22,22 @@
           <li><a href="#kontakt">Kontakt oss</a></li>
           <li><a href="#bilder">Bilder</a></li>
         </ul>
+        <a class="button" href="https://facebook.com/smaabruket">Facebook</a>
       </nav>
-      <a class="button" href="https://facebook.com/smaabruket">Facebook</a>
     </header>
 
     <main>
-      <section>
-        <h1 id="kortom">Småbruket studenthytte</h1>
-        <img src="bilder/thumb/hytta-5711a.jpg" alt="Bilde av Småbruket forfra" class="photo" />
+      <section id="kortom" class="intro">
+        <img
+          src="bilder/store/hytta-5711a.jpg"
+          srcset="bilder/thumb/hytta-5711a.jpg 640w, bilder/store/hytta-5711a.jpg 1200w"
+          sizes="(min-width: 800px) 55vw, 100vw"
+          width="1200"
+          height="800"
+          alt="Bilde av Småbruket forfra"
+        />
 
-
+        <h1>Småbruket studenthytte</h1>
         <p class="lead">
           Sm&aring;bruket er en t&oslash;mmerhytte som ligger
           vakkert til midt i B&aelig;rumsmarka og eies av Foreningen Blindern
@@ -54,127 +61,141 @@
         </p>
       </section>
 
-      <hr>
-
       <section>
         <h2 id="fasiliteter">Fasiliteter</h2>
 
-        <img src="bilder/thumb/stamp-7b0ab.jpg" alt="" class="photo" />
-        <ul>
-          <li>24 sengeplasser og hems med madrasser (senger/madrasser til 34 personer, er dog plass til flere)</li>
-          <li>Stor stue med peis og ovn</li>
-          <li>Brettspill, kort, gitar og stereoanlegg</li>
-          <li>Flott kj&oslash;kken (oppf&oslash;rt i 2007) med stort kj&oslash;leskap, komfyr, visp, kaffemaskin, vannkokere, mye servise, og det du ellers skulle trenge for &aring; lage et gourmetm&aring;ltid</li>
-          <li>Vedfyrt badstue og 2 dusjer</li>
-          <li>Utendørs vannkran åpen året rundt</li>
-          <li>Utedo (ny og fin snurredass 2017)</li>
-          <li>Bålplass og sittegruppe ute med flott utsikt over Oslofjorden</li>
-          <li>Utendørs badestamp (må forhåndsavtales, ekstra kostnad kr 1 000 som må forhåndsbetales som ekstra depositum)</li>
-        </ul>
+        <div class="facilities">
+          <img src="bilder/store/stamp-7b0ab.jpg" alt="" width="1200" height="1600" loading="lazy" />
+          <ul class="rows">
+            <li>24 sengeplasser og hems med madrasser (senger/madrasser til 34 personer, er dog plass til flere)</li>
+            <li>Stor stue med peis og ovn</li>
+            <li>Brettspill, kort, gitar og stereoanlegg</li>
+            <li>Flott kj&oslash;kken (oppf&oslash;rt i 2007) med stort kj&oslash;leskap, komfyr, visp, kaffemaskin, vannkokere, mye servise, og det du ellers skulle trenge for &aring; lage et gourmetm&aring;ltid</li>
+            <li>Vedfyrt badstue og 2 dusjer</li>
+            <li>Utendørs vannkran åpen året rundt</li>
+            <li>Utedo (ny og fin snurredass 2017)</li>
+            <li>Bålplass og sittegruppe ute med flott utsikt over Oslofjorden</li>
+            <li>Utendørs badestamp (må forhåndsavtales, ekstra kostnad kr 1 000 som må forhåndsbetales som ekstra depositum)</li>
+          </ul>
+        </div>
       </section>
-
-      <hr>
 
       <section>
         <h2 id="ankomstmuligheter">Beliggenhet og ankomstmuligheter</h2>
 
-        <dl>
-          <dt>Sommerløype</dt>
-          <dd>Se kart nedenfor for anbefalte løyper. Trykk på løypen for beskrivelse.</dd>
-
-          <dt>Vintertraseer</dt>
-          <dd>Se <a href="https://www.skiforeningen.no/marka/kart/">https://www.skiforeningen.no/marka/kart/</a> for oppkjørte skiløyper. Hytta ligger like ved Brunkollen - se kartet under for posisjon. Den store grusveien fra Fossum til Brunkollen er også måkt og kan brukes som gangvei.</dd>
-
-          <dt>Kjøretillatelse</dt>
-          <dd>Det er ikke anledning å kjøre bil frem til hytta/Brunkollen. Nærmeste parkering er angitt på kartet nedenfor. Løvenskiold Skog innvilger dessverre ikke kjøretillatelser på veiene til leietakere.</dd>
+        <dl class="cards">
+          <div>
+            <dt>Sommerløype</dt>
+            <dd>Se kart nedenfor for anbefalte løyper. Trykk på løypen for beskrivelse.</dd>
+          </div>
+          <div>
+            <dt>Vintertraseer</dt>
+            <dd>Se <a href="https://www.skiforeningen.no/marka/kart/">https://www.skiforeningen.no/marka/kart/</a> for oppkjørte skiløyper. Hytta ligger like ved Brunkollen - se kartet under for posisjon. Den store grusveien fra Fossum til Brunkollen er også måkt og kan brukes som gangvei.</dd>
+          </div>
+          <div>
+            <dt>Kjøretillatelse</dt>
+            <dd>Det er ikke anledning å kjøre bil frem til hytta/Brunkollen. Nærmeste parkering er angitt på kartet nedenfor. Løvenskiold Skog innvilger dessverre ikke kjøretillatelser på veiene til leietakere.</dd>
+          </div>
         </dl>
 
-        <iframe title="Kart over Småbruket" width="100%" height="350" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.no/maps/ms?ie=UTF8&amp;hl=no&amp;msa=0&amp;msid=205357112404663307536.000492263fbcdabf214fa&amp;ll=59.963462,10.588868&amp;spn=0.1,0.1&amp;output=embed"></iframe>
-        <br /><small>Vis <a href="http://maps.google.no/maps/ms?ie=UTF8&amp;hl=no&amp;msa=0&amp;msid=205357112404663307536.000492263fbcdabf214fa&amp;ll=59.963462,10.588868&amp;spn=0.1,0.1&amp;source=embed" style="color:#0000FF;text-align:left">Småbruket</a> i et større kart</small>
+        <iframe title="Kart over Småbruket" class="map" loading="lazy" src="https://www.google.com/maps/d/embed?mid=1C083fIec-Nd-eP5-Ux76OmT5ZRo&amp;hl=no&amp;ll=59.968,10.585&amp;z=12"></iframe>
+        <small>Vis <a href="http://maps.google.no/maps/ms?ie=UTF8&amp;hl=no&amp;msa=0&amp;msid=205357112404663307536.000492263fbcdabf214fa&amp;ll=59.963462,10.588868&amp;spn=0.1,0.1&amp;source=embed">Småbruket</a> i et større kart</small>
       </section>
-
-      <hr>
 
       <section>
         <h2 id="leie">Leie Småbruket</h2>
 
-        <h3>Priser for leie av Småbruket</h3>
-        <ul>
-          <li>Minstepris:
-            <ul>
-              <li>Per døgn: kr 2 500</li>
-              <li>Vedforbruk regnes utenom minsteprisen</li>
-            </ul>
-          </li>
-          <li>Per person student (SiO-medlem): kr 200 per natt</li>
-          <li>Per person andre: kr 300 per natt</li>
-          <li>Per vedsekk: kr 300</li>
-          <li>Leie av stamp: kr 1000 (betales sammen med depositum)</li>
-        </ul>
-        <p>For beboere ved Blindern Studenterhjem gjelder egne priser. Gamle beboere (GB-ere) ved studenterhjemmet får pris tilsvarende SiO-medlemmer.</p>
-
-        <h3>Tidsbestemmelser</h3>
-        <p>Man kan oppholde seg på Småbruket frem til senest kl 14. Småbruket er tilgjengelig for leie fra kl 15. Det kan om mulig avtales andre tidspunkter ved spesielle behov.</p>
-
-        <h3>Reservasjonsdepositum</h3>
-        <p>
-          Et reservasjonsdepositum tilsvarende minstepris m&aring; betales
-          senest en uke etter reservering av hytta. Du har da
-          gjort endelig reservering. Dette må være innbetalt før nøkkel kan hentes. Ved
-          reservasjoner rett før utleiedato kan depositumet evt. betales kontant ved henting av nøkkel.
-        </p>
-
-        <p>
-          <button type="button" class="link-button" id="depositum-open">Vis flere bestemmelser om depositumet</button>
-        </p>
-
-        <dialog id="depositum" autofocus aria-labelledby="depositum-title">
-          <div class="dialog-box">
-            <header>
-              <h2 id="depositum-title">Depositum</h2>
-              <form method="dialog">
-                <button type="submit" aria-label="Lukk">&times;</button>
-              </form>
-            </header>
+        <div class="columns">
+          <div class="prices">
+            <h3>Priser for leie av Småbruket</h3>
             <dl>
-              <dt>Betalingsfrist</dt>
-              <dd>Betales ikke depositum innen 7 dager vil reservasjonen bli strøket for å gi andre muligheten til å betale leie til de aktuelle datoene.
-              Vi gir beskjed hvis vi stryker en reservasjon.</dd>
-
-              <dt>Innbetalingsdetaljer</dt>
-              <dd>Depositumet innbetales til kontonr. 6094.05.44834 etter at reservasjon er bekreftet av oss. Merkes navn og utleiedato.</dd>
-
-              <dt>Refundering/avlysning</dt>
-              <dd>Hvis utleien avlyses når det er under 14 dager før utleie vil ikke depositumet bli refundert.</dd>
-              <dd>Depositumet refunderes etter innbetalt leie. Normalt trekker vi depositumet fra totalbeløpet.</dd>
+              <div>
+                <dt>Minstepris <small>Vedforbruk regnes utenom minsteprisen</small></dt>
+                <dd>Per døgn: kr 2 500</dd>
+              </div>
+              <div>
+                <dt>Per person student (SiO-medlem)</dt>
+                <dd>kr 200 per natt</dd>
+              </div>
+              <div>
+                <dt>Per person andre</dt>
+                <dd>kr 300 per natt</dd>
+              </div>
+              <div>
+                <dt>Per vedsekk</dt>
+                <dd>kr 300</dd>
+              </div>
+              <div>
+                <dt>Leie av stamp <small>(betales sammen med depositum)</small></dt>
+                <dd>kr 1000</dd>
+              </div>
             </dl>
+            <p>For beboere ved Blindern Studenterhjem gjelder egne priser. Gamle beboere (GB-ere) ved studenterhjemmet får pris tilsvarende SiO-medlemmer.</p>
           </div>
-        </dialog>
 
-        <h3>Henting av nøkkel og kontrakt</h3>
-        <p>
-          En uke f&oslash;r avreise tar du kontakt med utleieansvarlig, (send mail til hyttestyret@gmail.com), for &aring;
-          avtale overlevering av n&oslash;kkel, samt skrive under en leiekontrakt.
-        </p>
-        <p>
-          Etter turen tar du kontakt med utleieansvarlig for &aring; levere tilbake n&oslash;kkel.
-          Du m&aring; ogs&aring; opplyse hvor mange personer som brukte hytta samt hvor mange vedsekker som er brukt.
-        </p>
+          <div>
+            <h3>Tidsbestemmelser</h3>
+            <p>Man kan oppholde seg på Småbruket frem til senest kl 14. Småbruket er tilgjengelig for leie fra kl 15. Det kan om mulig avtales andre tidspunkter ved spesielle behov.</p>
 
-        <p>
-          <a href="https://docs.google.com/document/d/1Vt-D2UL2KLltZ8HQP4wC_JL0zzTvki5L7cuIEijwhGs/edit?usp=sharing">Se leiekontrakt</a>
-          <i>(Vi har kontrakter liggende klare, så du trenger ikke å ta med.)</i>
-        </p>
+            <h3>Reservasjonsdepositum</h3>
+            <p>
+              Et reservasjonsdepositum tilsvarende minstepris m&aring; betales
+              senest en uke etter reservering av hytta. Du har da
+              gjort endelig reservering. Dette må være innbetalt før nøkkel kan hentes. Ved
+              reservasjoner rett før utleiedato kan depositumet evt. betales kontant ved henting av nøkkel.
+            </p>
+
+            <p>
+              <button type="button" class="link-button" id="depositum-open">Vis flere bestemmelser om depositumet</button>
+            </p>
+
+            <dialog id="depositum" autofocus aria-labelledby="depositum-title">
+              <div class="dialog-box">
+                <header>
+                  <h2 id="depositum-title">Depositum</h2>
+                  <form method="dialog">
+                    <button type="submit" aria-label="Lukk">&times;</button>
+                  </form>
+                </header>
+                <dl>
+                  <dt>Betalingsfrist</dt>
+                  <dd>Betales ikke depositum innen 7 dager vil reservasjonen bli strøket for å gi andre muligheten til å betale leie til de aktuelle datoene.
+                  Vi gir beskjed hvis vi stryker en reservasjon.</dd>
+
+                  <dt>Innbetalingsdetaljer</dt>
+                  <dd>Depositumet innbetales til kontonr. 6094.05.44834 etter at reservasjon er bekreftet av oss. Merkes navn og utleiedato.</dd>
+
+                  <dt>Refundering/avlysning</dt>
+                  <dd>Hvis utleien avlyses når det er under 14 dager før utleie vil ikke depositumet bli refundert.</dd>
+                  <dd>Depositumet refunderes etter innbetalt leie. Normalt trekker vi depositumet fra totalbeløpet.</dd>
+                </dl>
+              </div>
+            </dialog>
+
+            <h3>Henting av nøkkel og kontrakt</h3>
+            <p>
+              En uke f&oslash;r avreise tar du kontakt med utleieansvarlig, (send mail til hyttestyret@gmail.com), for &aring;
+              avtale overlevering av n&oslash;kkel, samt skrive under en leiekontrakt.
+            </p>
+            <p>
+              Etter turen tar du kontakt med utleieansvarlig for &aring; levere tilbake n&oslash;kkel.
+              Du m&aring; ogs&aring; opplyse hvor mange personer som brukte hytta samt hvor mange vedsekker som er brukt.
+            </p>
+
+            <p>
+              <a href="https://docs.google.com/document/d/1Vt-D2UL2KLltZ8HQP4wC_JL0zzTvki5L7cuIEijwhGs/edit?usp=sharing">Se leiekontrakt</a>
+              <i>(Vi har kontrakter liggende klare, så du trenger ikke å ta med.)</i>
+            </p>
+          </div>
+        </div>
       </section>
-
-      <hr>
 
       <section>
         <h2 id="pakkeliste">Pakkeliste</h2>
 
         <div class="columns">
           <div>
-            <p><i><b>For hver enkelt:</b></i></p>
+            <h3>For hver enkelt:</h3>
             <ul>
               <li>Gode sko</li>
               <li>Sovepose <i>(Det er ikke dyner på hytta.)</i></li>
@@ -193,7 +214,7 @@
           </div>
 
           <div>
-            <p><i><b>For gruppa:</b></i></p>
+            <h3>For gruppa:</h3>
             <ul>
               <li>Nøkkelen til hytta!</li>
               <li>Mat/snacks for turen</li>
@@ -207,47 +228,52 @@
         </div>
       </section>
 
-      <hr>
-
       <section>
         <h2 id="faq">Ofte stilte spørsmål</h2>
-        <dl>
-          <dt>Er det strøm på hytta?</dt>
-          <dd>Ja, det er strøm i hele hytta, også i annekset.</dd>
-
-          <dt>Er det innlagt vann?</dt>
-          <dd>Nei, men det er borrebrønn rett utenfor hytteveggen med vannpumpe som tilbud vann både sommer og vinter.
-              Om vinteren kan man oppleve at denne har fryst, men da er det kun nødvendig å smelte snø og helle
-              kokende vann over røret som kommer opp av bakken.</dd>
-
-          <dt>Må vi ta med egen ved?</dt>
-          <dd>Det er masse ved i kjelleren på hytta, så dette skal ikke være nødvendig. Vedsekkene er 60-liters sekker.</dd>
-
-          <dt>Hvor lang tid tar det å gå opp til hytta?</dt>
-          <dd>Fra Skytterkollen kan man regne ca. 40-60 minutter om sommeren.
-              Fra Ila (der bussen stopper) til Skytterkollen tar det ca. 10 minutter.
-              Om vinteren bør man beregne mer tid - kanskje opp mot 2 timer dersom
-              det er mørkt, mye nysnø, is på bakken og andre mer krevende forhold.</dd>
-
-          <dt>Hvordan kommer vi oss til Skytterkollen fra Ila?</dt>
-          <dd>Fra buss-stoppen skal man gå opp mot høyre side av fengselet. Før man
-              kommer til idrettsbanen der skal man krysse rett gjennom skogen oppover,
-              helt til man kommer til en vei. Der skal man følge veien til venstre til
-              man kommer til parkeringsplassen (som er Skytterkollen). Stien man skal følge
-              derfra begynner på venstr side rett før man ankommer parkeringsplassen.</dd>
-
-          <dt>Hvor mange kan man være på hytta?</dt>
-          <dd>Selv om det kun er 34 "offisielle" soveplasser, er det fremdeles et par ekstra madrasser, sofa i stua og mulig å sove på gulvet. Vi har vært over 50 stk til overnatting på arrangert tur.</dd>
-
-          <dt>Trenger vi ta med toalettpapir?</dt>
-          <dd>Nei, dette skal det være masse av på hytta. Skulle det være tomt i boden, ring hyttestyret så sier vi hvor dere finner mer.</dd>
-
-          <dt>Hva slags kjøkkenmaskiner er det på hytta?</dt>
-          <dd>Hytta er utstyrt med ovn, kokeplater og kjøleskap. I tillegg er det visp, kaffemaskin og vannkokere. Det er dessverre ikke fryser eller oppvaskmaskin (ikke innlagt vann).</dd>
+        <dl class="faq">
+          <div>
+            <dt>Er det strøm på hytta?</dt>
+            <dd>Ja, det er strøm i hele hytta, også i annekset.</dd>
+          </div>
+          <div>
+            <dt>Er det innlagt vann?</dt>
+            <dd>Nei, men det er borrebrønn rett utenfor hytteveggen med vannpumpe som tilbud vann både sommer og vinter.
+                Om vinteren kan man oppleve at denne har fryst, men da er det kun nødvendig å smelte snø og helle
+                kokende vann over røret som kommer opp av bakken.</dd>
+          </div>
+          <div>
+            <dt>Må vi ta med egen ved?</dt>
+            <dd>Det er masse ved i kjelleren på hytta, så dette skal ikke være nødvendig. Vedsekkene er 60-liters sekker.</dd>
+          </div>
+          <div>
+            <dt>Hvor lang tid tar det å gå opp til hytta?</dt>
+            <dd>Fra Skytterkollen kan man regne ca. 40-60 minutter om sommeren.
+                Fra Ila (der bussen stopper) til Skytterkollen tar det ca. 10 minutter.
+                Om vinteren bør man beregne mer tid - kanskje opp mot 2 timer dersom
+                det er mørkt, mye nysnø, is på bakken og andre mer krevende forhold.</dd>
+          </div>
+          <div>
+            <dt>Hvordan kommer vi oss til Skytterkollen fra Ila?</dt>
+            <dd>Fra buss-stoppen skal man gå opp mot høyre side av fengselet. Før man
+                kommer til idrettsbanen der skal man krysse rett gjennom skogen oppover,
+                helt til man kommer til en vei. Der skal man følge veien til venstre til
+                man kommer til parkeringsplassen (som er Skytterkollen). Stien man skal følge
+                derfra begynner på venstr side rett før man ankommer parkeringsplassen.</dd>
+          </div>
+          <div>
+            <dt>Hvor mange kan man være på hytta?</dt>
+            <dd>Selv om det kun er 34 "offisielle" soveplasser, er det fremdeles et par ekstra madrasser, sofa i stua og mulig å sove på gulvet. Vi har vært over 50 stk til overnatting på arrangert tur.</dd>
+          </div>
+          <div>
+            <dt>Trenger vi ta med toalettpapir?</dt>
+            <dd>Nei, dette skal det være masse av på hytta. Skulle det være tomt i boden, ring hyttestyret så sier vi hvor dere finner mer.</dd>
+          </div>
+          <div>
+            <dt>Hva slags kjøkkenmaskiner er det på hytta?</dt>
+            <dd>Hytta er utstyrt med ovn, kokeplater og kjøleskap. I tillegg er det visp, kaffemaskin og vannkokere. Det er dessverre ikke fryser eller oppvaskmaskin (ikke innlagt vann).</dd>
+          </div>
         </dl>
       </section>
-
-      <hr>
 
       <section>
         <h2 id="kalender">Ledige datoer for utleie</h2>
@@ -264,45 +290,42 @@
 
       </section>
 
-      <hr>
-
       <section>
         <h2 id="kontakt">Kontakt oss</h2>
 
         <p>Dersom du er interessert i &aring; leie Sm&aring;bruket, eller har andre henvendelser, kontakt oss gjerne på e-post.</p>
         <p><b>Alle reservasjoner må sendes per e-post.</b></p>
-        <dl>
-          <dt>E-post</dt>
-          <dd><i>Send helst e-post med mindre det haster</i></dd>
-          <dd><a href="mailto:hyttestyret@gmail.com">hyttestyret@gmail.com</a></dd>
-
-          <dt>Utleiesjefer</dt>
-          <dd>Celina Hesselberg, tlf. 47 70 52 25 </dd>
-          <dd>Malin Therese Strand, tlf. 95 88 97 44 </dd>
-          
-          <dt>Hyttesjef</dt>
-          <dd>Jan Herman Heuch Olbjørn , tlf. 47 67 20 35</dd>
+        <dl class="cards">
+          <div>
+            <dt>E-post</dt>
+            <dd><i>Send helst e-post med mindre det haster</i></dd>
+            <dd><a href="mailto:hyttestyret@gmail.com">hyttestyret@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>Utleiesjefer</dt>
+            <dd>Celina Hesselberg, tlf. <a href="tel:+4747705225">47 70 52 25</a></dd>
+            <dd>Malin Therese Strand, tlf. <a href="tel:+4795889744">95 88 97 44</a></dd>
+          </div>
+          <div>
+            <dt>Hyttesjef</dt>
+            <dd>Jan Herman Heuch Olbjørn, tlf. <a href="tel:+4747672035">47 67 20 35</a></dd>
+          </div>
         </dl>
       </section>
-
-      <hr>
 
       <section>
         <h2 id="bilder">Bildegalleri</h2>
 
         <!-- Injected with React -->
         <div id="smaabruket-images"></div>
-
       </section>
-
-      <hr>
-
-      <p class="footer">
-        Hyttestyret for Småbruket <br />
-        <a href="https://foreningenbs.no">Foreningen Blindern Studenterhjem</a><br />
-        <a href="https://github.com/blindern/smaabruket/edit/main/index.html">Rediger på GitHub</a>
-      </p>
     </main>
+
+    <footer>
+      Hyttestyret for Småbruket<br />
+      <a href="https://foreningenbs.no">Foreningen Blindern Studenterhjem</a><br />
+      <a href="https://github.com/blindern/smaabruket/edit/main/index.html">Rediger på GitHub</a>
+    </footer>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>
