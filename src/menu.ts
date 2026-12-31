@@ -1,15 +1,14 @@
-/** Marks the menu link of the section currently in view. */
+/** Marks the menu link of the section in view, and closes the menu on use. */
 export function setupMenu() {
   const topbar = document.querySelector<HTMLElement>('.topbar')!
-  const links = [
-    ...topbar.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'),
-  ]
-  let offset = 0
+  const menu = topbar.querySelector<HTMLElement>('#menu')!
+  const links = [...menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
 
   function update() {
     const atBottom =
       Math.ceil(window.scrollY + window.innerHeight) >=
       document.documentElement.scrollHeight
+    const offset = topbar.offsetHeight + 80
 
     const active = atBottom
       ? links.at(-1)
@@ -23,17 +22,13 @@ export function setupMenu() {
     }
   }
 
-  // The bar's height depends on how the menu wraps, and the bar must not cover
-  // the heading a link scrolls to
-  function measure() {
-    offset = topbar.offsetHeight + 80
-    document.documentElement.style.scrollPaddingTop = `${topbar.offsetHeight + 16}px`
-    update()
+  for (const link of links) {
+    link.addEventListener('click', () => menu.hidePopover())
   }
 
   window.addEventListener('scroll', update, { passive: true })
-  window.addEventListener('resize', measure)
+  window.addEventListener('resize', update)
   // Safari can run this script before the CSS is applied
-  window.addEventListener('load', measure)
-  measure()
+  window.addEventListener('load', update)
+  update()
 }

@@ -12,8 +12,6 @@ import React from 'react'
 const availabilityUrl =
   'https://foreningenbs.no/smaabruket-availability-api/availability'
 
-const showYear = false
-
 const months = [
   'januar',
   'februar',
@@ -30,7 +28,7 @@ const months = [
 ]
 
 function getMonthName(date: Date) {
-  return months[Number(format(date, 'M')) - 1]
+  return months[date.getMonth()]!
 }
 
 interface Booking {
@@ -62,9 +60,20 @@ interface Week {
   days: WeekDays
 }
 
-function getClassNameOfType(type: string | null) {
-  if (type == null) return undefined
+const statuses = {
+  ledig: 'Ledig',
+  reservert: 'Reservert',
+  'reservert-hs': 'Reservert av hyttestyret',
+  beboerhelg: 'Reservert for beboere',
+  utleid: 'Opptatt',
+}
+
+type Status = keyof typeof statuses
+
+function getStatus(type: string | null): Status {
   switch (type) {
+    case null:
+      return 'ledig'
     case 'RESERVERT':
       return 'reservert'
     case 'RESERVERT-HS':
@@ -73,6 +82,51 @@ function getClassNameOfType(type: string | null) {
       return 'beboerhelg'
   }
   return 'utleid'
+}
+
+const weekdays = [
+  'mandag',
+  'tirsdag',
+  'onsdag',
+  'torsdag',
+  'fredag',
+  'lørdag',
+  'søndag',
+]
+
+/** Shows only the first three letters on narrow screens. */
+const Shortened = ({ children }: { children: string }) => (
+  <>
+    {children.slice(0, 3)}
+    <span className='wide-only'>{children.slice(3)}</span>
+  </>
+)
+
+const DayCell = ({ day, showMonth }: { day: Day; showMonth: boolean }) => {
+  const status = getStatus(day.type)
+  const dayOfMonth = day.date.getDate()
+  const classNames = [
+    status,
+    isToday(day.date) && 'today',
+    dayOfMonth <= 7 && 'first-week',
+    dayOfMonth === 1 && 'first-day',
+  ]
+
+  return (
+    <td className={classNames.filter(Boolean).join(' ')}>
+      <span className='date'>
+        {dayOfMonth}
+        {showMonth && '.'}
+      </span>{' '}
+      {showMonth && (
+        <span className='month'>
+          <Shortened>{getMonthName(day.date)}</Shortened>
+        </span>
+      )}
+      {status !== 'ledig' && <span className='status'>{statuses[status]}</span>}
+      {isToday(day.date) && <span className='status'>I dag</span>}
+    </td>
+  )
 }
 
 function buildDays(first: string, until: string): Date[] {
@@ -211,84 +265,45 @@ const Calendar: React.FC = () => {
 
   return (
     <>
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Safari can't scroll it by keyboard otherwise */}
-      <section className='calendar-scroll' aria-label='Kalender' tabIndex={0}>
-        <table className='hyttestyret_kalender'>
-          <thead>
-            <tr>
-              <th>Uke</th>
-              <th>
-                Mandag <span>til tirsdag</span>
+      <ul className='legend'>
+        {Object.entries(statuses).map(([status, label]) => (
+          <li key={status} className={status}>
+            {label}
+          </li>
+        ))}
+      </ul>
+      <table className='calendar'>
+        <thead>
+          <tr>
+            <th>Uke</th>
+            {weekdays.map((weekday, i) => (
+              <th key={weekday}>
+                <Shortened>{weekday}</Shortened>
+                <small>
+                  til <Shortened>{weekdays[(i + 1) % 7]!}</Shortened>
+                </small>
               </th>
-              <th>
-                Tirsdag <span>til onsdag</span>
-              </th>
-              <th>
-                Onsdag <span>til torsdag</span>
-              </th>
-              <th>
-                Torsdag <span>til fredag</span>
-              </th>
-              <th>
-                Fredag <span>til lørdag</span>
-              </th>
-              <th>
-                Lørdag <span>til søndag</span>
-              </th>
-              <th>
-                Søndag <span>til mandag</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((week, weekIdx) => (
-              <tr key={week.days[0].date.toISOString()}>
-                <td className='uke'>{week.weeknumber}</td>
-                {week.days.map((day, dayIdx) => (
-                  <td
-                    key={day.date.toISOString()}
-                    className={`${getClassNameOfType(day.type) ?? ''}${
-                      isToday(day.date) ? ' idag' : ''
-                    }`}
-                  >
-                    {format(day.date, 'd')}
-                    {(isFirstDayOfMonth(day.date) ||
-                      (weekIdx === 0 && dayIdx === 0)) && (
-                      <>
-                        .{' '}
-                        <span className='month'>{getMonthName(day.date)}</span>
-                        {showYear && <> {format(day.date, 'yyyy')}</>}
-                      </>
-                    )}
-                  </td>
-                ))}
-              </tr>
             ))}
-          </tbody>
-        </table>
-      </section>
-      <div id='hyttestyret_legends'>
-        <p className='hyttestyret_legend ledig'>
-          <span />
-          Ledig
-        </p>
-        <p className='hyttestyret_legend reservert'>
-          <span />
-          Reservert
-        </p>
-        <p className='hyttestyret_legend reservert-hs'>
-          <span />
-          Reservert av hyttestyret
-        </p>
-        <p className='hyttestyret_legend beboerhelg'>
-          <span />
-          Reservert for beboere
-        </p>
-        <p className='hyttestyret_legend utleid'>
-          <span />
-          Opptatt
-        </p>
-      </div>
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week, weekIdx) => (
+            <tr key={week.days[0].date.toISOString()}>
+              <th>{week.weeknumber}</th>
+              {week.days.map((day, dayIdx) => (
+                <DayCell
+                  key={day.date.toISOString()}
+                  day={day}
+                  showMonth={
+                    isFirstDayOfMonth(day.date) ||
+                    (weekIdx === 0 && dayIdx === 0)
+                  }
+                />
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   )
 }

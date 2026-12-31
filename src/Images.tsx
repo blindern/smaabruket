@@ -159,6 +159,7 @@ const Images = () => (
             src={`bilder/thumb/${path}`}
             data-caption={buildDesc(date, author, desc)}
             alt=''
+            loading='lazy'
           />
         </a>
         <figcaption>{buildDesc(date, author, desc)}</figcaption>
